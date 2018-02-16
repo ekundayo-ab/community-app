@@ -1,34 +1,24 @@
 
-import 'isomorphic-fetch';
-import _ from 'lodash';
-import { setErrorIcon, ERROR_ICON_TYPES } from 'utils/errors';
-
-const AUTHORIZATION_TOKEN = 'token a9432c62581dd9ef7383ae302bf061d88f7f0d23';
+import GitApi from 'services/quality-assurance/git-api';
 
 class RepositoryService {
+  constructor() {
+    this.private = {
+      gitapi: new GitApi('https://api.github.com', true),
+    };
+  }
+
   async listRepositories() {
-    const res = await this.fetch(
-      'https://api.github.com/orgs/topcoderinc/repos', {
+    const res = await this.private.gitapi.get(
+      '/user/repos?sort=pushed&direction=desc&page=1&per_page=100', {
         headers: {
           Accept: 'application/vnd.github.v3+json',
-          Authorization: AUTHORIZATION_TOKEN,
         },
       },
     );
     if (!res.ok) throw new Error(res.statusText);
     if (res.status !== 200) throw new Error(res.content);
     return res.json();
-  }
-
-  fetch(endpoint, options = {}) {
-    const headers = options.headers ? _.clone(options.headers) : {};
-    return this.fetch(`${endpoint}`, { ...options,
-      headers,
-    })
-      .catch((e) => {
-        setErrorIcon(ERROR_ICON_TYPES.NETWORK, `${endpoint}`, e.message);
-        throw e;
-      });
   }
 }
 
