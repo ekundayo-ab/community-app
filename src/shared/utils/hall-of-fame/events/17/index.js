@@ -5,10 +5,9 @@
 /**
 * These lines won't need to be changed unless an image needs a different file extension.
 * If an event did not have the corresponding TRACK, the entire line can be commented out.
-* An example is provided.
 */
 import logo from './logo.png';
-import banner from './banner.png';
+import banner from './banner.jpg';
 
 import winnerAlgorithm from './winnerAlgorithm.png';
 import winnerMarathon from './winnerMarathon.png';
@@ -16,7 +15,6 @@ import winnerDevelopment from './winnerDevelopment.png';
 import winnerFirst2finish from './winnerFirst2finish.png';
 import winnerUiDesign from './winnerUIDesign.png';
 import winnerUiPrototype from './winnerUIPrototype.png';
-// import trackNotInEvent from './example.png';
 
 /**
  * Data for the event goes here, and the format is very similar JSON.
