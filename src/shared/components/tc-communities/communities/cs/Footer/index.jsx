@@ -1,14 +1,19 @@
-import React from 'react';
+import moment from 'moment';
 import PT from 'prop-types';
+import React from 'react';
 import { themr } from 'react-css-super-themr';
+
+/* This rule will be disabled in the next update of topcoder-react-utils,
+ * because it makes more harm than good. */
+/* eslint-disable react/jsx-one-expression-per-line */
 
 import defaultStyle from './style.scss';
 
-function Footer(props) {
+function Footer({ theme }) {
   return (
-    <footer className={props.theme.footer}>
-      <div className={props.theme.footerText}>
-        &copy; Copyright Topcoder 2017
+    <footer className={theme.footer}>
+      <div className={theme.footerText}>
+        &copy; Copyright Topcoder {moment().year()}
       </div>
     </footer>
   );
